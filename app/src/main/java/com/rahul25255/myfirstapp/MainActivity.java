@@ -23,7 +23,6 @@ public class MainActivity extends AppCompatActivity {
 
         try {
             StartAppSDK.init(this, "200565699", false);
-            StartAppSDK.disableReturnAds();
             sdkReady = true;
         } catch (Throwable ignored) {
             sdkReady = false;
