@@ -8,16 +8,13 @@
 
     <application
         android:label="MyFirstApp"
+        android:icon="@drawable/ic_app_logo"
+        android:roundIcon="@drawable/ic_app_logo"
         android:usesCleartextTraffic="true">
 
         <meta-data
             android:name="com.startapp.sdk.APPLICATION_ID"
             android:value="200565699" />
-
-        <provider
-            android:name="com.startapp.sdk.adsbase.StartAppInitProvider"
-            android:authorities="${applicationId}.startappinitprovider"
-            tools:node="remove" />
 
         <activity
             android:name=".MainActivity"
@@ -28,4 +25,4 @@
             </intent-filter>
         </activity>
     </application>
-</manifest>
+</manifest>manifest
