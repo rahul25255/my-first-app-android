@@ -9,6 +9,7 @@
         android:label="MyFirstApp"
         android:icon="@drawable/ic_app_logo"
         android:roundIcon="@drawable/ic_app_logo"
+        android:theme="@style/Theme.MyFirstApp"
         android:usesCleartextTraffic="true">
 
         <meta-data
