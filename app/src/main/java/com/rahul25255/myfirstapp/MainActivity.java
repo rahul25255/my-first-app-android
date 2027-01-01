@@ -9,9 +9,14 @@ import android.webkit.WebViewClient;
 import android.widget.LinearLayout;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.startapp.sdk.adsbase.StartAppAd;
+import com.startapp.sdk.adsbase.StartAppSDK;
+
 public class MainActivity extends AppCompatActivity {
 
     private WebView webView;
+    private StartAppAd interstitialAd;
+    private boolean sdkReady = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,6 +43,37 @@ public class MainActivity extends AppCompatActivity {
         webView.setWebChromeClient(new WebChromeClient());
         webView.addJavascriptInterface(new AndroidBridge(), "AndroidBridge");
         webView.loadUrl("https://rahul25255.github.io/my-first-app/");
+
+        try {
+            StartAppSDK.init(this, "200565699", false);
+            interstitialAd = new StartAppAd(this);
+            interstitialAd.loadAd();
+            sdkReady = true;
+        } catch (Throwable ignored) {
+            sdkReady = false;
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (sdkReady && interstitialAd != null) {
+            try {
+                StartAppAd.onResume(this);
+            } catch (Throwable ignored) {
+            }
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if (sdkReady && interstitialAd != null) {
+            try {
+                StartAppAd.onPause(this);
+            } catch (Throwable ignored) {
+            }
+        }
     }
 
     @Override
@@ -52,7 +88,18 @@ public class MainActivity extends AppCompatActivity {
     public class AndroidBridge {
         @JavascriptInterface
         public void showAd() {
-            // Start.io SDK ফিক্স হলে এখানে অ্যাড কল যুক্ত করা হবে
+            if (!sdkReady || interstitialAd == null) return;
+            runOnUiThread(() -> {
+                try {
+                    if (interstitialAd.isReady()) {
+                        interstitialAd.showAd();
+                        interstitialAd.loadAd();
+                    } else {
+                        interstitialAd.loadAd();
+                    }
+                } catch (Throwable ignored) {
+                }
+            });
         }
     }
 }
