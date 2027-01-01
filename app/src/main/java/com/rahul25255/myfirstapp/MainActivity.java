@@ -59,7 +59,7 @@ public class MainActivity extends AppCompatActivity {
         super.onResume();
         if (sdkReady && interstitialAd != null) {
             try {
-                StartAppAd.onResume(this);
+                interstitialAd.onResume();
             } catch (Throwable ignored) {
             }
         }
@@ -70,7 +70,7 @@ public class MainActivity extends AppCompatActivity {
         super.onPause();
         if (sdkReady && interstitialAd != null) {
             try {
-                StartAppAd.onPause(this);
+                interstitialAd.onPause();
             } catch (Throwable ignored) {
             }
         }
